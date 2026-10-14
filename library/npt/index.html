@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NPT-Navigator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#app">Перейти до вмісту</a>
+
+  <header class="app-header">
+    <button type="button" class="app-logo" id="logo">NPT<span class="dot" aria-hidden="true">·</span>Navigator</button>
+    <form class="app-search" role="search" id="search-form" onsubmit="return false">
+      <label class="visually-hidden" for="search">Пошук препарату, класу або теми</label>
+      <input type="search" id="search" placeholder="Пошук: назва, клас, тема…" autocomplete="off"
+             role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+      <kbd class="kbd" aria-hidden="true">Ctrl K</kbd>
+    </form>
+    <div class="app-stats" id="app-stats"></div>
+  </header>
+
+  <main class="app-content" id="app" tabindex="-1"></main>
+
+  <nav class="mobile-tabbar" aria-label="Основні розділи">
+    <div class="mobile-tabbar-inner" id="tabbar">
+      <button type="button" class="tab-item active" data-tab="">
+        <span class="tab-icon" aria-hidden="true"></span>
+        <span>Старт</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="reference">
+        <span class="tab-icon" aria-hidden="true"></span>
+        <span>Препарати</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="theory">
+        <span class="tab-icon" aria-hidden="true"></span>
+        <span>Теорія</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="tools">
+        <span class="tab-icon" aria-hidden="true"></span>
+        <span>Інстр.</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="search">
+        <span class="tab-icon" aria-hidden="true"></span>
+        <span>Пошук</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="database.js"></script>
+  <script src="evidence.js"></script>
+  <script src="search.js"></script>
+  <script src="clinical.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

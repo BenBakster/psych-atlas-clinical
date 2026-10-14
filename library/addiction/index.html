@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Клінічний атлас залежностей</title>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="accessibility.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти до основного вмісту</a>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">A</span><span><b>КЛІНІЧНИЙ АТЛАС</b><small>психофармакологія залежностей</small></span></a>
+    <label class="search" for="search"><span aria-hidden="true">⌕</span><span class="sr-only">Пошук у клінічному атласі</span><input id="search" type="search" aria-label="Пошук у клінічному атласі" aria-describedby="searchStatus" placeholder="Пошук у модулях…" autocomplete="off"></label>
+    <output id="searchStatus" class="sr-only" aria-live="polite"></output>
+    <span class="search-note">/ пошук</span>
+  </header>
+  <div class="layout" id="top">
+    <aside class="rail"><p class="eyebrow">12 розділів + 4 карти</p><nav id="nav" aria-label="Розділи клінічного атласу"></nav><div class="rail-note">Навчальний атлас за 3-м виданням (2025). Не є клінічним протоколом.</div></aside>
+    <main id="content" tabindex="-1"></main>
+  </div>
+  <aside class="source-drawer" id="sourceDrawer" role="dialog" aria-modal="true" aria-labelledby="sourceTitle" aria-hidden="true" tabindex="-1" inert>
+    <div class="source-head"><div><span>ТЕКСТ КНИГИ</span><b id="sourceTitle"></b></div><button id="sourceClose" aria-label="Закрити">×</button></div>
+    <div class="source-body" id="sourceBody" tabindex="0"></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <script src="book.js"></script>
+  <script src="atlas-data.js"></script>
+  <script src="atlas.js"></script>
+</body>
+</html>

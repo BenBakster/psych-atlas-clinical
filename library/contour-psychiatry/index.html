@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Контурная карта психопатологии с пятью слоями и видимым статусом проверки утверждений.">
+  <title>Контурная психиатрия · PSYCH ATLAS</title>
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">К содержанию</a>
+  <header class="masthead">
+    <div class="identity">
+      <span class="eyebrow">PSYCH ATLAS · модуль 12</span>
+      <h1>Контурная психиатрия</h1>
+      <p>Пять параллельных слоёв клинической формулировки</p>
+    </div>
+    <div class="build-state" id="build-state" aria-live="polite"></div>
+  </header>
+
+  <div class="safety-note" role="note">
+    <strong>Исследовательский черновик.</strong>
+    Контур организует вопросы, но не устанавливает диагноз и не назначает лечение. Статус показан у каждого утверждения.
+  </div>
+
+  <nav class="view-tabs" aria-label="Режим представления">
+    <button type="button" class="active" data-mode="contours">Контуры</button>
+    <button type="button" data-mode="matrix">Сводная матрица</button>
+    <button type="button" data-mode="sources">Источники</button>
+  </nav>
+
+  <main class="workspace" id="workspace">
+    <aside class="navigator" aria-label="Контуры">
+      <label class="search-label" for="search">Поиск по карте</label>
+      <input id="search" type="search" placeholder="Феномен, сеть, домен…" autocomplete="off">
+      <div class="contour-list" id="contour-list"></div>
+      <nav class="atlas-links" aria-label="Связанные атласы">
+        <span>Связанные слои</span>
+        <a href="../psychopathology/index.html" target="_blank" rel="noreferrer">Психопатология ↗</a>
+        <a href="../neuroscience/index.html" target="_blank" rel="noreferrer">Нейронауки ↗</a>
+        <a href="../npt/index.html" target="_blank" rel="noreferrer">NPT Навигатор ↗</a>
+        <a href="../law-ukraine/index.html" target="_blank" rel="noreferrer">Правовой атлас ↗</a>
+      </nav>
+    </aside>
+
+    <section class="content" aria-live="polite">
+      <div id="empty" class="empty" hidden>
+        <span>∅</span>
+        <h2>Совпадений нет</h2>
+        <p>Попробуйте более общий термин или очистите поиск.</p>
+      </div>
+      <article id="contour-view"></article>
+    </section>
+  </main>
+
+  <footer>
+    <p>В публичную сборку не входят книги, PDF и локальный корпус. Источники открываются отдельно.</p>
+  </footer>
+  <script src="atlas-data.js"></script>
+  <script src="atlas.js"></script>
+</body>
+</html>

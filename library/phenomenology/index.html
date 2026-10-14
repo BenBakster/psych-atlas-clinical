@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлас — Phenomenology of Psychedelic Experiences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <div class="brand" id="brand">
+      <div class="brand-title">Атлас феноменологии психоделического опыта</div>
+      <div class="brand-sub">Danny Forde, Palgrave 2025 &middot; схемы и таблицы</div>
+    </div>
+    <div class="ladder" id="ladder"></div>
+    <div class="head-right">
+      <a class="hint link" href="../psychedelic-neurobiology/index.html" title="Открыть атлас нейробиологии психоделиков">атлас нейробиологии</a>
+      <span class="hint">/ — поиск</span>
+      <input id="search" class="search" type="text" placeholder="Искать по схемам и таблицам…">
+    </div>
+  </header>
+  <div class="body">
+    <nav class="side" id="side"></nav>
+    <main class="sheet" id="sheet"><div class="loading">Открываем атлас…</div></main>
+  </div>
+</div>
+<script src="book.js"></script>
+<script src="atlas-data.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>
