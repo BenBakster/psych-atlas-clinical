@@ -306,7 +306,23 @@ function init() {
   state.ch = Math.max(0, data.chapters.findIndex(c => c.level === 0));
   DISPLAY = data.chapters.map(displaySections);
   LOWER = DISPLAY.map(secs => secs.map(s => s.paras.map(p => p.toLowerCase())));
-  render();
+
+  const applyHash = () => {
+    const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    const m = h.match(/^ch(\d+)(?::s(\d+))?$/);
+    if (!m) return false;
+    const chNum = Number(m[1]);
+    const secIdx = m[2] ? Number(m[2]) : 0;
+    const ci = data.chapters.findIndex(c => c.n === chNum);
+    if (ci >= 0) {
+      const ch = data.chapters[ci];
+      pick(ch.level, ci, Math.min(secIdx, Math.max(0, DISPLAY[ci].length - 1)));
+      return true;
+    }
+    return false;
+  };
+  window.addEventListener('hashchange', applyHash);
+  if (!applyHash()) render();
 }
 
 // Отладочный доступ из консоли

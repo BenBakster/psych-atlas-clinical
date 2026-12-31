@@ -15,9 +15,9 @@
     <meta name="description" content="PSYCH :: ENCYCLOPAEDIA OS — clinical reference for practicing psychiatrists. Educational use only.">
     <title>PSYCH :: ENCYCLOPAEDIA OS v7.1 :: ACID EDITION (1000 µg)</title>
     
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="vendor/react.production.min.js"></script>
+    <script src="vendor/react-dom.production.min.js"></script>
+    <script src="vendor/babel.min.js"></script>
 
     <script src="database.js"></script>
 
@@ -1283,6 +1283,20 @@
                 try { localStorage.setItem('psych_favs', JSON.stringify(favorites)); } catch {}
             }, [favorites]);
 
+            // Deep-link support via location.hash (#entry/<id> or #<id>)
+            useEffect(() => {
+                const syncHash = () => {
+                    const raw = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+                    if (!raw) return;
+                    const id = raw.startsWith('entry/') ? raw.slice(6) : raw;
+                    const found = db.find(d => d.id === id || d.cmd_alias === id);
+                    if (found) setActiveArticle(found);
+                };
+                syncHash();
+                window.addEventListener('hashchange', syncHash);
+                return () => window.removeEventListener('hashchange', syncHash);
+            }, [db]);
+
             const toggleFav = (id, e) => {
                 if (e) e.stopPropagation();
                 setFavorites(prev => prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]);
@@ -1291,15 +1305,20 @@
             const navigateTo = (entry) => {
                 setActiveArticle(entry);
                 setSearchQuery('');
+                try { history.replaceState(null, '', '#' + encodeURIComponent(entry.id)); } catch {}
             };
 
             const navigateById = (id) => {
                 const found = db.find(d => d.id === id);
-                if (found) setActiveArticle(found);
+                if (found) {
+                    setActiveArticle(found);
+                    try { history.replaceState(null, '', '#' + encodeURIComponent(found.id)); } catch {}
+                }
             };
 
             const goToDashboard = () => {
                 setActiveArticle(null);
+                try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch {}
             };
 
             const toggleSection = (secId) => {

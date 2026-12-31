@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#17150f"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#3c372b" stroke-width="4"/>
+  <rect x="64" y="88" width="128" height="14" fill="#a74725"/>
+  <rect x="208" y="88" width="96" height="14" fill="#3e6258"/>
+  <rect x="320" y="88" width="128" height="14" fill="#c39d63"/>
+  <text x="256" y="330" text-anchor="middle" fill="#f4f0e7" font-family="Georgia, 'Times New Roman', serif" font-size="232" font-weight="700" letter-spacing="-8">PA</text>
+  <text x="256" y="422" text-anchor="middle" fill="#a59b86" font-family="monospace" font-size="30" letter-spacing="10">PSYCH ATLAS</text>
+</svg>
